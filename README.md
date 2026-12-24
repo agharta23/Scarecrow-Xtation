@@ -30,4 +30,5 @@ programa en Python de Guillaume Celicourt (`antilarsen_geq.py` / `antilarsen.py`
 - **Sonnage** : creux fixes dans l'EQ paramétrique de la tranche (le 31 bandes reste libre), gardés d'une fois à l'autre.
 - La console n'a qu'un RTA : sa source fait le tour des sorties surveillées. Une seule appli anti-larsen à la fois.
 - Code : `lib/logic/larsen_detector.dart`, `lib/logic/anti_larsen.dart`, `lib/screens/anti_larsen_screen.dart`.
-- Android : `.github/workflows/android.yml` crée le dossier Android et sort un `.apk` (Actions → Android).
+- Android et PC Windows : `.github/workflows/android.yml` et `windows.yml` (téléchargement dans Releases).
+- Interface en français ajoutée (`lib/logic/lang_fr.dart`), en plus de l’espagnol et de l’anglais.

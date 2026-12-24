@@ -7,21 +7,66 @@ library;
 
 import 'package:flutter/foundation.dart';
 
+part 'lang_fr.dart';
+
 abstract final class Lang {
-  /// Al cambiar se arma de nuevo toda la app (ver `main.dart`): no queda nada en el otro idioma.
-  static final ValueNotifier<bool> current = ValueNotifier(false);
-  static bool get english => current.value;
-  static set english(bool on) => current.value = on;
+  /// 'es', 'en' o 'fr'. Al cambiar se arma de nuevo toda la app (ver `main.dart`): no queda nada en el otro idioma.
+  static final ValueNotifier<String> current = ValueNotifier('es');
+  static String get code => current.value;
+  static set code(String c) => current.value = (c == 'en' || c == 'fr') ? c : 'es';
+  static bool get english => current.value == 'en';
+  static bool get french => current.value == 'fr';
+  static set english(bool on) => current.value = on ? 'en' : 'es';
 
   /// El de fábrica, según el idioma del aparato.
-  static bool isEnglishFor(String languageCode) => languageCode != 'es';
+  static String codeFor(String languageCode) => switch (languageCode) {
+    'es' => 'es',
+    'fr' => 'fr',
+    _ => 'en',
+  };
+  static bool isEnglishFor(String languageCode) => codeFor(languageCode) == 'en';
 }
 
-String t(String es, String en) => Lang.english ? en : es;
+String t(String es, String en) => Lang.french ? _french(es, en) : (Lang.english ? en : es);
+
+final Map<String, String> _frCache = {};
+List<(RegExp, String)>? _frPatterns;
+
+/// El texto en francés: directo, o por su molde ('Conectada a {0}' -> 'Connectée à {0}'). Si no está, va en inglés.
+String _french(String es, String en) {
+  final exact = _frExact[es];
+  if (exact != null) return exact;
+  final cached = _frCache[es];
+  if (cached != null) return cached;
+  final patterns = _frPatterns ??= [
+    for (final (from, to) in _frTemplates)
+      (
+        RegExp('^${from.split(RegExp(r'\{\d+\}')).map(RegExp.escape).join('(.*?)')}\$', dotAll: true),
+        to,
+      ),
+  ];
+  var out = en;
+  for (final (re, to) in patterns) {
+    final m = re.firstMatch(es);
+    if (m == null) continue;
+    out = to.replaceAllMapped(RegExp(r'\{(\d+)\}'), (x) {
+      final i = int.parse(x[1]!) + 1;
+      return i <= m.groupCount ? (m[i] ?? '') : '';
+    });
+    break;
+  }
+  if (_frCache.length > 3000) _frCache.clear();
+  _frCache[es] = out;
+  return out;
+}
 
 /// El nombre en el idioma elegido. [path] distingue los que cambian según el control.
-String term(String es, [String path = '']) =>
-    Lang.english ? englishTerms['$path|$es'] ?? englishTerms[es] ?? es : es;
+String term(String es, [String path = '']) {
+  if (Lang.french) {
+    return frenchTerms['$path|$es'] ?? frenchTerms[es] ?? englishTerms['$path|$es'] ?? englishTerms[es] ?? es;
+  }
+  return Lang.english ? englishTerms['$path|$es'] ?? englishTerms[es] ?? es : es;
+}
 
 /// Lo mismo que [term], para donde ese nombre ya está usado.
 String tagName(String tag) => term(tag);
@@ -39,9 +84,11 @@ const factoryNames = {
 };
 
 String factoryName(String name) {
-  if (Lang.english) return factoryNames[name] ?? name;
   for (final e in factoryNames.entries) {
-    if (e.value == name) return e.key;
+    final fr = frenchFactoryNames[e.key];
+    if (name == e.key || name == e.value || name == fr) {
+      return Lang.french ? (fr ?? e.key) : (Lang.english ? e.value : e.key);
+    }
   }
   return name;
 }

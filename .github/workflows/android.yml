@@ -34,7 +34,7 @@ jobs:
       - name: Test de la détection (comparée au programme Python)
         run: |
           flutter pub get
-          flutter test test/larsen_detector_test.dart
+          flutter test test/larsen_detector_test.dart test/lang_fr_test.dart
       - name: Compilar
         run: |
           set -o pipefail

@@ -1,6 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' show PlatformDispatcher;
-
 import 'package:flutter/material.dart';
 
 import '../logic/anti_larsen.dart';
@@ -9,9 +7,8 @@ import '../logic/lang.dart';
 import '../logic/larsen_detector.dart';
 import '../skin/skin.dart';
 
-/// Français si le téléphone est en français, sinon la langue de l'app (español / English).
-String tr(String fr, String es, String en) =>
-    PlatformDispatcher.instance.locale.languageCode == 'fr' ? fr : t(es, en);
+/// Les trois langues de l'app.
+String tr(String fr, String es, String en) => Lang.french ? fr : t(es, en);
 
 /// Écran de l'anti-larsen : marche / arrêt, sorties surveillées, RTA, creux posés, sonnage.
 class AntiLarsenScreen extends StatefulWidget {

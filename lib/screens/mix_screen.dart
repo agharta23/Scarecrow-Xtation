@@ -1065,8 +1065,8 @@ class _MixScreenState extends State<MixScreen> {
       if (!s.isDemo) PopupMenuItem(value: _beScreen, child: Text(t('Usar como pantalla de…', 'Use as display of…'))),
       PopupMenuItem(value: s.leaveMode, child: Text(t('Cambiar de modo', 'Change mode'))),
       PopupMenuItem(
-        value: () => s.setEnglish(!Lang.english),
-        child: Text(t('Idioma: español → English', 'Language: English → español')),
+        value: () => s.setLanguage(const {'es': 'en', 'en': 'fr', 'fr': 'es'}[Lang.code] ?? 'es'),
+        child: Text(t('Idioma: español → English', 'Language: English → français')),
       ),
       PopupMenuItem(value: () => showAbout(context), child: Text(t('Acerca de Scarecrow Xtation', 'About Scarecrow Xtation'))),
       PopupMenuItem(value: s.disconnect, child: Text(t('Desconectar', 'Disconnect'))),

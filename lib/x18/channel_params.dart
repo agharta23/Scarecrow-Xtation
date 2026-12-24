@@ -74,7 +74,7 @@ class Param extends Control {
 class Choice extends Control {
   const Choice(super.path, super.labelEs, this._options);
   final List<String> _options;
-  List<String> get options => Lang.english ? [for (final o in _options) term(o)] : _options;
+  List<String> get options => Lang.english || Lang.french ? [for (final o in _options) term(o)] : _options;
 }
 
 const kHeadampGain = Param('gain', 'GANANCIA', -12, 60, unit: 'dB');

@@ -113,11 +113,11 @@ class _ConnectScreenState extends State<ConnectScreen> {
           // Lo primero que se ve (el autor, 2026-12-23), en los dos idiomas a la vez.
           Row(
             children: [
-              for (final (label, english) in const [('ESPAÑOL', false), ('ENGLISH', true)]) ...[
-                if (english) const SizedBox(width: 10),
+              for (final (label, code) in const [('ESPAÑOL', 'es'), ('ENGLISH', 'en'), ('FRANÇAIS', 'fr')]) ...[
+                if (code != 'es') const SizedBox(width: 10),
                 Expanded(
-                  child: _key(label, Icons.language, () => widget.state.setEnglish(english),
-                      lit: Lang.english == english, color: Skin.x18Color(6)),
+                  child: _key(label, Icons.language, () => widget.state.setLanguage(code),
+                      lit: Lang.code == code, color: Skin.x18Color(6)),
                 ),
               ],
             ],

@@ -227,10 +227,13 @@ class AppState extends ChangeNotifier {
   bool? savedEnglish;
 
   /// Cambia el idioma de toda la app, y los nombres de fábrica que nadie renombró.
-  void setEnglish(bool on) {
-    savedEnglish = on;
-    _prefs?.setString('lang', on ? 'en' : 'es');
-    Lang.english = on;
+  void setEnglish(bool on) => setLanguage(on ? 'en' : 'es');
+
+  /// 'es', 'en' o 'fr'.
+  void setLanguage(String code) {
+    savedEnglish = code == 'en';
+    _prefs?.setString('lang', code);
+    Lang.code = code;
     config.layers = [for (final l in config.layers) l.copyWith(name: factoryName(l.name))];
     if (!devices.locked) {
       config.groups = [for (final g in config.groups) g.copyWith(name: factoryName(g.name))];
@@ -241,7 +244,10 @@ class AppState extends ChangeNotifier {
   Future<void> load() async {
     final p = _prefs = await SharedPreferences.getInstance();
     final lang = p.getString('lang');
-    if (lang != null) Lang.english = savedEnglish = lang == 'en';
+    if (lang != null) {
+      Lang.code = lang;
+      savedEnglish = lang == 'en';
+    }
     lastIp = p.getString('lastIp') ?? '';
     mix = p.getInt('mix') ?? 1;
     lastAccess = AccessMode.values.asNameMap()[p.getString('access')];

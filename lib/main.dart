@@ -30,7 +30,7 @@ Future<void> main() async {
   UiConfig.pc = Platform.isWindows;
   if (Platform.isIOS) Scan.ask = Scan.native;
   final state = AppState(X18Client());
-  Lang.english = Lang.isEnglishFor(PlatformDispatcher.instance.locale.languageCode);
+  Lang.code = Lang.codeFor(PlatformDispatcher.instance.locale.languageCode);
   state.config = UiConfig.defaults(); // de fábrica, en ese idioma
   await state.load();
   runApp(MonitorApp(state: state));
@@ -86,7 +86,7 @@ class _MonitorAppState extends State<MonitorApp> with WidgetsBindingObserver {
     return ListenableBuilder(
       listenable: Listenable.merge([Look.current, Lang.current]),
       builder: (_, __) => MaterialApp(
-        key: ValueKey(Lang.english),
+        key: ValueKey(Lang.code),
         title: 'Scarecrow Xtation',
         debugShowCheckedModeBanner: false,
         theme: Skin.theme(),
