@@ -1,0 +1,38 @@
+XTATION 18 - LICENCIA DE USO / LICENSE
+Copyright (c) 2026 Scarecrow (github.com/iScarecrown)
+
+ESPAÑOL
+Podés usar, copiar, modificar y compartir este programa y su código, gratis, si cumplís todo esto:
+1. No se vende. Ni el programa, ni su código, ni una versión modificada se pueden cobrar, ni incluir en un
+   producto o servicio pago.
+2. El logo de Scarecrow (el espantapájaros) y el nombre "Scarecrow" quedan a la vista en la pantalla de entrada y
+   en "Acerca de", también en las versiones modificadas.
+3. Se nombra al autor original: "Basado en Xtation 18, de Scarecrow". Una versión modificada tiene que decir que
+   lo es.
+4. Esta licencia, las licencias de terceros y el aviso de app independiente acompañan toda copia, y las versiones
+   modificadas se comparten con estas mismas condiciones.
+El logo se puede usar solo para cumplir el punto 2, no para otros productos.
+Si no se cumplen estas condiciones, no hay permiso de uso.
+
+El programa se entrega COMO ESTÁ, SIN NINGUNA GARANTÍA. El autor no responde por daños ni pérdidas por su uso,
+incluidos daños a equipos, a la audición o a un espectáculo.
+
+ENGLISH
+You may use, copy, modify and share this program and its source code, free of charge, provided that:
+1. It is not sold. The program, its code and any modified version may not be charged for, nor included in a paid
+   product or service.
+2. The Scarecrow logo and the name "Scarecrow" stay visible on the start screen and in "About", in modified
+   versions too.
+3. The original author is credited: "Based on Xtation 18, by Scarecrow". Modified versions must say they are
+   modified.
+4. This license, the third-party licenses and the independent-app notice go with every copy, and modified versions
+   are shared under these same terms.
+The logo may only be used to comply with point 2, not for other products.
+If these conditions are not met, no permission is granted.
+
+THE PROGRAM IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. The author is not liable for any damage or loss
+arising from its use, including damage to equipment, hearing or a live event.
+
+App independiente, compatible con consolas X AIR. Sin relación con Behringer ni Midas.
+Independent app, compatible with X AIR mixers. Not affiliated with Behringer or Midas.
+Las letras Oswald y Share Tech Mono tienen su propia licencia: assets/licencias/OFL.txt

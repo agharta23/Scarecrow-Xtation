@@ -1,0 +1,34 @@
+name: monitor_x18
+description: Mezclas de monitoreo de la Behringer X18 / XR18 con faders de grupo configurables.
+publish_to: 'none'
+version: 1.0.0+3009
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo_header.png
+    - assets/demo.scn
+    - assets/licencias/OFL.txt
+  fonts:
+    - family: Oswald
+      fonts:
+        - asset: assets/fonts/Oswald-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Oswald-SemiBold.ttf
+          weight: 700
+    - family: ShareTechMono
+      fonts:
+        - asset: assets/fonts/ShareTechMono.ttf
