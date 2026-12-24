@@ -1,0 +1,50 @@
+# Arma la Scarecrow Xtation (con antilarsen) para Android: un .apk para instalar a mano.
+# El dossier android/ se crea en la máquina de GitHub con `flutter create` (el repositorio original no lo trae).
+name: Android
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Flutter
+        run: |
+          git clone --depth 1 --branch "$(cat flutter_version.txt)" https://github.com/flutter/flutter.git "$HOME/flutter"
+          echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+      - name: Dossier Android
+        run: |
+          flutter create --platforms=android --org com.scarecrow --project-name monitor_x18 .
+          mkdir -p android/app/src/main/kotlin/com/scarecrow/monitor_x18
+          cp android_extra/MainActivity.kt android/app/src/main/kotlin/com/scarecrow/monitor_x18/MainActivity.kt
+          M=android/app/src/main/AndroidManifest.xml
+          # Réseau (OSC en UDP vers la console) et nom affiché.
+          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>\n    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>\n    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>\n    <application#' "$M"
+          sed -i 's#android:label="monitor_x18"#android:label="Scarecrow Xtation"#' "$M"
+          cat "$M"
+      - name: Test de la détection (comparée au programme Python)
+        run: |
+          flutter pub get
+          flutter test test/larsen_detector_test.dart
+      - name: Compilar
+        run: |
+          set -o pipefail
+          flutter build apk --release 2>&1 | tee build.log || {
+            grep -iE "error" build.log | head -12 | while read -r l; do echo "::error::$l"; done
+            exit 1
+          }
+          cp build/app/outputs/flutter-apk/app-release.apk Scarecrow-Xtation-antilarsen.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Scarecrow-Xtation-Android
+          path: Scarecrow-Xtation-antilarsen.apk
+          if-no-files-found: error

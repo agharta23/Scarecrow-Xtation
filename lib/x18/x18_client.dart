@@ -285,12 +285,15 @@ class X18Client {
 
   void _renew() {
     sendNow(OscMessage('/xremote'));
-    for (final bank in [kMeterBank, kDynBank, if (_rta) kRtaBank]) {
+    for (final bank in [kMeterBank, kDynBank, if (_rta || keepRta) kRtaBank]) {
       sendNow(OscMessage('/meters', [bank]));
     }
   }
 
   bool _rta = false;
+
+  /// L'anti-larsen a besoin du RTA en permanence, même quand aucun écran ne le montre.
+  bool keepRta = false;
 
   /// Prende el pedido del espectro. Al apagarlo, la consola deja de mandarlo sola.
   void watchRta(bool on) {

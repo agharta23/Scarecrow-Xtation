@@ -18,6 +18,7 @@ import '../skin/pixel_scroll.dart';
 import '../skin/skin.dart';
 import '../x18/channel_params.dart';
 import '../x18/strip_ids.dart';
+import 'anti_larsen_screen.dart';
 import 'console_screen.dart';
 import 'customize_screen.dart';
 import 'detail_screen.dart';
@@ -1035,6 +1036,11 @@ class _MixScreenState extends State<MixScreen> {
         PopupMenuItem(
           value: () => _open(FxScreen(state: s)),
           child: Text(t('Efectos', 'Effects')),
+        ),
+        PopupMenuItem(
+          value: () => _open(AntiLarsenScreen(state: s)),
+          child: Text(tr('Anti-larsen${s.antiLarsen.running ? ' (ON)' : ''}',
+              'Antilarsen${s.antiLarsen.running ? ' (ON)' : ''}', 'Anti-feedback${s.antiLarsen.running ? ' (ON)' : ''}')),
         ),
         PopupMenuItem(
           value: () => _open(ConsoleScreen(state: s)),

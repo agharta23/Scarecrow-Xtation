@@ -14,6 +14,7 @@ import '../x18/param_store.dart';
 import '../x18/strip_ids.dart';
 import '../x18/demo_console.dart';
 import '../x18/x18_client.dart';
+import 'anti_larsen.dart';
 import 'db_scale.dart';
 import 'devices.dart';
 import 'frame_stats.dart';
@@ -127,6 +128,9 @@ class AppState extends ChangeNotifier {
   final ParamStore params;
   final Meters meters = Meters();
   final Spectrum spectrum = Spectrum();
+
+  /// Anti-larsen des Aux 1 à 4 (31 bandes en insertion) et du Main (EQ de la tranche).
+  late final AntiLarsen antiLarsen = AntiLarsen(this);
 
   /// Los otros aparatos con la app en esta consola: de ahí vienen (o hacia ahí van) los subgrupos.
   late final Devices devices = Devices(this);
@@ -322,6 +326,7 @@ class AppState extends ChangeNotifier {
   // ---------- conexión ----------
 
   Future<bool> connect(String ip) async {
+    antiLarsen.stop();
     final info = await client.connect(ip);
     if (info == null) return false;
     // Puede ser otra consola: no arrastrar valores de la anterior.
@@ -353,6 +358,7 @@ class AppState extends ChangeNotifier {
 
   /// Entra con una consola de mentira, para probar la app sin la X18.
   Future<void> connectDemo() async {
+    antiLarsen.stop();
     devices.stop();
     final info = client.connectDemo(await DemoConsole.load());
     params.clear();
@@ -388,6 +394,7 @@ class AppState extends ChangeNotifier {
     // El mixer completo abre siempre en LR, no en el monitor que quedó elegido la vez anterior (el autor, 2026-12-22).
     if (mode == AccessMode.full) {
       selectMix(0);
+      unawaited(antiLarsen.autoStart());
     } else {
       allows(mix) ? notifyListeners() : selectMix((myMixes.toList()..sort()).first);
     }
@@ -402,6 +409,7 @@ class AppState extends ChangeNotifier {
   }
 
   void disconnect() {
+    antiLarsen.stop();
     _refresh?.cancel();
     closeRta();
     _saveNow();
@@ -864,7 +872,7 @@ class AppState extends ChangeNotifier {
     }
     _rtaStrip = id;
     client.watchRta(rta.on);
-    if (!rta.on) return;
+    if (!rta.on || antiLarsen.running) return;
     final pos = params.integer(kRtaPos);
     if (pos == null) {
       params.request([kRtaPos], first: true);
@@ -913,12 +921,14 @@ class AppState extends ChangeNotifier {
       }
       return;
     }
-    final before = _rtaOriginal;
-    if (before != null && params.integer(kRtaSource) != before) {
-      params.setInteger(kRtaSource, before);
+    if (!antiLarsen.running) {
+      final before = _rtaOriginal;
+      if (before != null && params.integer(kRtaSource) != before) {
+        params.setInteger(kRtaSource, before);
+      }
+      final point = _rtaPosOriginal;
+      if (point != null && params.integer(kRtaPos) != point) params.setInteger(kRtaPos, point);
     }
-    final point = _rtaPosOriginal;
-    if (point != null && params.integer(kRtaPos) != point) params.setInteger(kRtaPos, point);
     _rtaStrip = null;
     rtaOther = null;
     _rtaOriginal = _rtaPosOriginal = null;
@@ -1735,7 +1745,9 @@ class AppState extends ChangeNotifier {
     if (v is Uint8List) {
       if (a == kMeterBank) meters.onBlob(v);
       if (a == kDynBank) meters.onDynBlob(v);
-      if (a == kRtaBank && _rtaStrip != null && rta.on) spectrum.onBlob(v);
+      if (a == kRtaBank) antiLarsen.onRta(v);
+      // Une seule source de RTA dans la console : pendant l'anti-larsen, elle lui appartient.
+      if (a == kRtaBank && _rtaStrip != null && rta.on && !antiLarsen.running) spectrum.onBlob(v);
       return;
     }
     if (a == 'node' || a == '/node') {
