@@ -1,0 +1,56 @@
+# Version PC (Windows) de Scarecrow Xtation avec anti-larsen : un .zip à décompresser, puis lancer monitor_x18.exe.
+# Le dossier windows/ se crée sur la machine de GitHub avec `flutter create`.
+name: PC Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  exe:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Flutter
+        run: |
+          git clone --depth 1 --branch "$(cat flutter_version.txt)" https://github.com/flutter/flutter.git "$HOME/flutter"
+          echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+      - name: Dossier Windows
+        run: |
+          flutter config --enable-windows-desktop
+          flutter create --platforms=windows --org com.scarecrow --project-name monitor_x18 .
+          # Titre de la fenêtre
+          sed -i 's/L"monitor_x18"/L"Scarecrow Xtation"/' windows/runner/main.cpp
+          grep -n "Scarecrow" windows/runner/main.cpp || true
+      - name: Compilar
+        run: |
+          flutter pub get
+          set -o pipefail
+          flutter build windows --release 2>&1 | tee build.log || {
+            grep -iE "error" build.log | head -12 | while read -r l; do echo "::error::$l"; done
+            exit 1
+          }
+      - name: Armar el .zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force "Scarecrow-Xtation-PC" | Out-Null
+          Copy-Item -Recurse build/windows/x64/runner/Release/* "Scarecrow-Xtation-PC/"
+          Copy-Item LICENSE.txt "Scarecrow-Xtation-PC/"
+          Compress-Archive -Path "Scarecrow-Xtation-PC" -DestinationPath "Scarecrow-Xtation-PC.zip"
+      - name: Publier dans « Releases »
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create derniere-version --prerelease --title "Dernière version (anti-larsen)" \
+            --notes "APK Android et version PC, refaits à chaque envoi." || true
+          gh release upload derniere-version Scarecrow-Xtation-PC.zip --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Scarecrow-Xtation-PC
+          path: Scarecrow-Xtation-PC.zip
+          if-no-files-found: error

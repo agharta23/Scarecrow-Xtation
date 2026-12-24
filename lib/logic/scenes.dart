@@ -27,7 +27,10 @@ class SceneLibrary {
       final path = await channel.invokeMethod<String>('carpeta');
       return path == null ? null : SceneLibrary(Directory('$path/escenas'));
     } on MissingPluginException {
-      return null;
+      // PC Windows : pas de code natif, les scènes vont dans le dossier de l'utilisateur (AppData).
+      final appData = Platform.isWindows ? Platform.environment['APPDATA'] : null;
+      if (appData == null || appData.isEmpty) return null;
+      return SceneLibrary(Directory('$appData\\Scarecrow Xtation\\escenas'));
     }
   }
 
