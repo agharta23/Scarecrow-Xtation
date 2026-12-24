@@ -15,7 +15,7 @@ class Outside {
   Outside(this.folder);
   final Directory folder;
 
-  static const String own = 'Xtation 18';
+  static const String own = 'Scarecrow Xtation';
 
   /// Lo que es de cada aparato y no tiene que pasar a otro.
   static const _personal = {

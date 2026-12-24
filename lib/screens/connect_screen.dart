@@ -100,7 +100,7 @@ class _ConnectScreenState extends State<ConnectScreen> {
           const SizedBox(height: 8),
           Text('SCARECROW',
               style: Skin.label.copyWith(fontSize: 16, color: Skin.panelDim, letterSpacing: 6)),
-          Text('XTATION 18',
+          Text('XTATION',
               style: Skin.label
                   .copyWith(fontSize: 38, fontWeight: FontWeight.w700, color: Skin.onPanel(Skin.neon))),
         ],
@@ -166,8 +166,8 @@ class _ConnectScreenState extends State<ConnectScreen> {
               style: Skin.label.copyWith(fontSize: 14, color: Skin.panelDim)),
           const SizedBox(height: 10),
           Text(
-              t('App independiente y gratuita, compatible con consolas X AIR (XR16 y XR12, en prueba). Sin relación con Behringer.',
-                  'Free, independent app, compatible with X AIR mixers (XR16 and XR12 in beta). Not affiliated with Behringer.'),
+              t('App independiente y gratuita, compatible con consolas X AIR (XR16 y XR12, en prueba). Sin relación con Behringer. Sin garantía: se usa bajo tu responsabilidad.',
+                  'Free, independent app, compatible with X AIR mixers (XR16 and XR12 in beta). Not affiliated with Behringer. No warranty: use it at your own risk.'),
               textAlign: TextAlign.center,
               style: Skin.label.copyWith(fontSize: 12, color: Skin.panelDim)),
           if (AppState.keepsOutside && widget.state.outside == null) ...[

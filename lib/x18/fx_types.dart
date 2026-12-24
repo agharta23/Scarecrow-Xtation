@@ -335,7 +335,7 @@ final List<FxType> kFxTypes = [
     _balance, _bip('PANEO MONO', 100), _bip('PANEO ST', 100), _db('SHELF GAN', 0, 12), //
     _log('SHELF FREC', 100, 1000, 'Hz'), _log('SHELF Q', 1, 10), _out,
   ]),
-  FxType('EDI', 'Edison EX1', FxCategory.color, [
+  FxType('EDI', 'Stereo Spread', FxCategory.color, [
     _active, _opt('ENTRADA', const ['ST', 'M/S']), _opt('SALIDA', const ['ST', 'M/S']), //
     _bip('APERTURA ST', 50), _bip('APERTURA LMF', 50), _bip('BALANCE', 50),
     _bip('DIST CENTRO', 50), _db('NIVEL', -12, 12),

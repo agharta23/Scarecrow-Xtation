@@ -1,7 +1,7 @@
 name: monitor_x18
 description: Mezclas de monitoreo de la Behringer X18 / XR18 con faders de grupo configurables.
 publish_to: 'none'
-version: 1.0.0+3009
+version: 1.0.0+3010
 
 environment:
   sdk: ^3.8.0

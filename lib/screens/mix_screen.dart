@@ -1062,7 +1062,7 @@ class _MixScreenState extends State<MixScreen> {
         value: () => s.setEnglish(!Lang.english),
         child: Text(t('Idioma: español → English', 'Language: English → español')),
       ),
-      PopupMenuItem(value: () => showAbout(context), child: Text(t('Acerca de Xtation 18', 'About Xtation 18'))),
+      PopupMenuItem(value: () => showAbout(context), child: Text(t('Acerca de Scarecrow Xtation', 'About Scarecrow Xtation'))),
       PopupMenuItem(value: s.disconnect, child: Text(t('Desconectar', 'Disconnect'))),
       PopupMenuItem(
         enabled: false,

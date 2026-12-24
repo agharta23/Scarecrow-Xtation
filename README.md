@@ -1,6 +1,6 @@
 <img src="assets/logo_header.png" width="220" alt="Scarecrow">
 
-# Xtation 18
+# Scarecrow Xtation
 
 App gratuita para manejar consolas X18 / XR18 (XR16 y XR12, en prueba), con subgrupos propios para las mezclas de
 monitoreo. Acá está el código y el armado de la versión para **iPhone y iPad**, que está **en prueba**.

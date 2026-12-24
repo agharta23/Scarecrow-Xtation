@@ -1,4 +1,4 @@
-# Arma la Xtation 18 para iPhone y iPad en una Mac de GitHub. Sale SIN firmar: cada persona la firma con su
+# Arma la Scarecrow Xtation para iPhone y iPad en una Mac de GitHub. Sale SIN firmar: cada persona la firma con su
 # propio Apple ID al instalarla (SideStore, Sideloadly).
 name: iPhone
 on:
@@ -38,10 +38,10 @@ jobs:
           cp -R build/ios/iphoneos/Runner.app Payload/
           test -f Payload/Runner.app/Runner
           /usr/libexec/PlistBuddy -c Print Payload/Runner.app/Info.plist
-          zip -qry Xtation18.ipa Payload
-          ls -l Xtation18.ipa
+          zip -qry Scarecrow-Xtation.ipa Payload
+          ls -l Scarecrow-Xtation.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: Xtation18-iPhone-${{ matrix.mac }}
-          path: Xtation18.ipa
+          name: Scarecrow-Xtation-iPhone-${{ matrix.mac }}
+          path: Scarecrow-Xtation.ipa
           if-no-files-found: error

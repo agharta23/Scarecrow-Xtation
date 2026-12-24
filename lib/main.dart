@@ -87,7 +87,7 @@ class _MonitorAppState extends State<MonitorApp> with WidgetsBindingObserver {
       listenable: Listenable.merge([Look.current, Lang.current]),
       builder: (_, __) => MaterialApp(
         key: ValueKey(Lang.english),
-        title: 'Xtation 18',
+        title: 'Scarecrow Xtation',
         debugShowCheckedModeBanner: false,
         theme: Skin.theme(),
         scrollBehavior: const PlainScroll(),

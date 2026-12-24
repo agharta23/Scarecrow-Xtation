@@ -14,7 +14,7 @@
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Para encontrar y manejar la consola por el Wi-Fi. / To find and control the mixer over Wi-Fi.</string>
 	<key>CFBundleDisplayName</key>
-	<string>Xtation 18</string>
+	<string>Scarecrow Xtation</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
